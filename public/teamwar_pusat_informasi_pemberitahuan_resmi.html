@@ -206,7 +206,6 @@
         body.is-admin .admin-only-block { display: block !important; }
         body.is-admin .admin-only-flex { display: flex !important; }
         .admin-only-block, .admin-only-flex { display: none !important; }
-        body:not(.is-admin) .player-readonly-logo { pointer-events: none; cursor: default; }
 
         /* GPU Compositing for 30-60 FPS smooth animations */
         .ring-spin::before, .ring-glow, .marquee-track, .loader-ring-outer, .loader-ring-mid, .loader-ring-inner, .loader-glow-core, .star {
@@ -345,25 +344,18 @@
 
         <!-- HERO SECTION -->
         <section class="flex flex-col items-center text-center mb-12 sm:mb-16">
-            <!-- Spinning Neon Ring Logo (Clickable Upload) -->
+            <!-- Spinning Neon Ring Logo -->
             <div class="relative mb-6">
                 <div class="ring-glow"></div>
-                <label for="logo-upload" title="Klik untuk ganti foto logo TEAMWAR" class="player-readonly-logo relative block w-32 h-32 sm:w-40 sm:h-40 rounded-full p-[3px] overflow-hidden ring-spin cursor-pointer group shadow-[0_0_30px_rgba(251,191,36,0.25)]">
+                <div class="relative block w-32 h-32 sm:w-40 sm:h-40 rounded-full p-[3px] overflow-hidden ring-spin shadow-[0_0_30px_rgba(251,191,36,0.25)]">
                     <div class="relative z-10 w-full h-full rounded-full bg-[#0a0f24] flex flex-col items-center justify-center overflow-hidden">
                         <img id="logo-preview" src="WhatsApp Image 2026-12-23 at 14.40.36.jpeg" alt="Logo Resmi TEAMWAR" class="w-full h-full object-cover rounded-full" onerror="this.classList.add('hidden'); document.getElementById('logo-placeholder').classList.remove('hidden');" />
                         <div id="logo-placeholder" class="hidden flex flex-col items-center justify-center text-center p-2">
                             <i data-lucide="crown" class="w-10 h-10 text-amber-300 mb-1"></i>
                             <span class="font-mono text-[10px] font-bold text-amber-200 tracking-wider">TEAMWAR</span>
-                            <span class="text-[9px] text-sky-300/80 mt-0.5">Upload Logo</span>
-                        </div>
-                        <!-- Hover Overlay -->
-                        <div class="admin-only-flex absolute inset-0 bg-slate-950/70 opacity-0 group-hover:opacity-100 transition-opacity flex-col items-center justify-center text-white">
-                            <i data-lucide="upload-cloud" class="w-6 h-6 text-amber-300"></i>
-                            <span class="text-[10px] font-semibold mt-1">Ganti Logo</span>
                         </div>
                     </div>
-                </label>
-                <input type="file" id="logo-upload" accept="image/*" class="hidden" />
+                </div>
             </div>
 
             <!-- Badge -->
@@ -492,7 +484,7 @@
             <div id="admin-control-bar" class="admin-only-flex w-full mt-3 px-4 py-3 rounded-2xl bg-amber-500/10 border border-amber-400/35 flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="flex items-center gap-2 text-xs text-amber-200 font-semibold">
                     <i data-lucide="shield-check" class="w-4 h-4 text-amber-300 shrink-0"></i>
-                    <span>Mode Admin aktif — kamu bisa ubah nama World, logo, dan kelola pengumuman.</span>
+                    <span>Mode Admin aktif — kamu bisa ubah nama World dan kelola pengumuman.</span>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                     <button type="button" id="admin-add-ann-btn" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors flex items-center gap-1">
@@ -1180,46 +1172,6 @@
         }
         updateClock();
         setInterval(updateClock, 1000);
-
-        // 5. Logo Upload + localStorage Persistence
-        const LOGO_KEY = 'teamwar_custom_logo';
-        const logoUpload = document.getElementById('logo-upload');
-        const logoTargets = ['preloader-logo', 'nav-logo', 'logo-preview'];
-
-        function applyLogoSrc(src) {
-            logoTargets.forEach(id => {
-                const el = document.getElementById(id);
-                if (el) {
-                    el.src = src;
-                    el.classList.remove('hidden');
-                    if (id !== 'logo-preview' && el.nextElementSibling) {
-                        el.nextElementSibling.classList.add('hidden');
-                    }
-                }
-            });
-            const heroPlaceholder = document.getElementById('logo-placeholder');
-            if (heroPlaceholder) heroPlaceholder.classList.add('hidden');
-        }
-
-        const savedLogo = localStorage.getItem(LOGO_KEY);
-        if (savedLogo) applyLogoSrc(savedLogo);
-
-        logoUpload.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                const dataUrl = ev.target.result;
-                applyLogoSrc(dataUrl);
-                try {
-                    localStorage.setItem(LOGO_KEY, dataUrl);
-                    showToast('Logo TEAMWAR disimpan & diperbarui!');
-                } catch {
-                    showToast('Logo diperbarui (ukuran terlalu besar untuk disimpan).');
-                }
-            };
-            reader.readAsDataURL(file);
-        });
 
         // 6. Announcements Data & localStorage
         const STORAGE_KEY = 'teamwar_announcements_hub_v1';
