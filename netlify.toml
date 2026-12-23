@@ -1,6 +1,7 @@
 [build]
-  # Static site: the page and its images live in the repository root.
-  publish = "."
+  # Static site, no build step. Keep this folder in sync with the publish
+  # directory in the Netlify project settings, which is also "public".
+  publish = "public"
 
 # Serve the main page at the site's home URL.
 [[redirects]]
