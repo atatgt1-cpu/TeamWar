@@ -231,6 +231,114 @@
                 scroll-behavior: auto !important;
             }
         }
+        /* Phones and tablets keep the laptop's column structure.
+           --u is 1px on a 390px-wide phone and scales with the screen. */
+        @media (max-width: 1023px) {
+            body .m-rules li { flex-direction: column; gap: 4px; }
+            body .m-rules > div { padding: 14px; min-width: 0; }
+        }
+        @media (max-width: 767px) {
+            body { --u: clamp(0.8px, calc(100vw / 390), 1.45px); }
+            body main { padding-left: calc(var(--u) * 12); padding-right: calc(var(--u) * 12); }
+            body main .grid { gap: calc(var(--u) * 8); }
+            body main .grid > * { min-width: 0; }
+            body main h2 { font-size: calc(var(--u) * 16); }
+            body main .grid svg { width: calc(var(--u) * 14); height: calc(var(--u) * 14); }
+            body main .grid .shrink-0:has(> svg:only-child) { width: calc(var(--u) * 26); height: calc(var(--u) * 26); border-radius: calc(var(--u) * 8); }
+
+            body .m-nav { padding: calc(var(--u) * 7) calc(var(--u) * 8); gap: calc(var(--u) * 4); }
+            body .m-nav > a { gap: calc(var(--u) * 5); }
+            body .m-nav > a > div:first-child { width: calc(var(--u) * 28); height: calc(var(--u) * 28); }
+            body .m-nav > a span { font-size: calc(var(--u) * 12); }
+            body .m-nav > a .m-hub { font-size: calc(var(--u) * 7.5); }
+            body .m-nav > div { gap: calc(var(--u) * 4); }
+            body .m-nav > div > * { font-size: calc(var(--u) * 8.5); padding: calc(var(--u) * 6) calc(var(--u) * 6); gap: calc(var(--u) * 3); }
+            body .m-nav > div svg { width: calc(var(--u) * 11); height: calc(var(--u) * 11); }
+            body .m-nav .dot-emerald { width: calc(var(--u) * 5); height: calc(var(--u) * 5); }
+
+            body .m-pills { flex-wrap: nowrap; gap: calc(var(--u) * 8); }
+            body .m-pills > div { font-size: calc(var(--u) * 11); padding: calc(var(--u) * 6) calc(var(--u) * 10); white-space: nowrap; }
+            body .m-stats > div { padding: calc(var(--u) * 12) calc(var(--u) * 4); }
+            body .m-stats span:first-child { font-size: calc(var(--u) * 22); }
+            body .m-stats span:last-child { font-size: calc(var(--u) * 9); letter-spacing: 0.04em; }
+
+            body .m-world { padding: calc(var(--u) * 10); gap: calc(var(--u) * 8); }
+            body .m-world > div:first-child { gap: calc(var(--u) * 8); }
+            body .m-world > div:first-child > div:first-child { gap: calc(var(--u) * 6); }
+            body .m-world .w-10 { width: calc(var(--u) * 24); height: calc(var(--u) * 24); border-radius: calc(var(--u) * 7); }
+            body .m-world svg { width: calc(var(--u) * 12); height: calc(var(--u) * 12); }
+            body .m-world span.block { font-size: calc(var(--u) * 8); letter-spacing: 0.04em; }
+            body .m-world #world-name-display { font-size: calc(var(--u) * 10.5); letter-spacing: 0; }
+            body .m-world #world-link-display { font-size: calc(var(--u) * 9.5); letter-spacing: 0; padding: calc(var(--u) * 6); gap: calc(var(--u) * 4); }
+            body .m-world button { font-size: calc(var(--u) * 9.5); padding: calc(var(--u) * 9) calc(var(--u) * 8); gap: calc(var(--u) * 4); white-space: nowrap; }
+            /* Admin mode adds a second button, so the pair is stacked. */
+            body .m-world-btns { flex-direction: column; align-items: stretch; gap: calc(var(--u) * 6); }
+
+            body .m-head { gap: calc(var(--u) * 6); }
+            body .m-auto { font-size: calc(var(--u) * 8.5); padding: calc(var(--u) * 4) calc(var(--u) * 7); }
+            body .m-feature > div { padding: calc(var(--u) * 8); gap: calc(var(--u) * 8); }
+            body .m-feature .relative { height: calc(var(--u) * 100); }
+            body .m-feature .absolute { top: 6px; right: 6px; font-size: calc(var(--u) * 8.5); padding: 2px 7px; }
+            body .m-feature h3 { font-size: calc(var(--u) * 16); }
+            body .m-feature p { font-size: calc(var(--u) * 9); }
+            body .m-feature h3 ~ p { line-height: 1.35; }
+            body .m-feature .justify-between { padding: 0; gap: 4px; }
+            body .m-feature .justify-between > span { font-size: calc(var(--u) * 8.5); padding: 3px calc(var(--u) * 6); white-space: nowrap; }
+
+            body .m-status > div { padding: calc(var(--u) * 8) calc(var(--u) * 6); gap: 3px; }
+            body .m-status > div > div { gap: calc(var(--u) * 5); }
+            body .m-status .w-10 { width: calc(var(--u) * 22); height: calc(var(--u) * 22); }
+            body .m-status h3 { font-size: calc(var(--u) * 11); }
+            body .m-status p { font-size: calc(var(--u) * 8.5); white-space: normal; line-height: 1.25; }
+            body .m-status > div > span { font-size: calc(var(--u) * 8); padding: 2px calc(var(--u) * 5); gap: 3px; }
+
+            body .m-rules > div { padding: calc(var(--u) * 9); }
+            body .m-rules > div > div { gap: 4px; padding-bottom: calc(var(--u) * 8); margin-bottom: calc(var(--u) * 8); min-height: calc(var(--u) * 48); }
+            body .m-rules > div > div > div { gap: calc(var(--u) * 5); }
+            body .m-rules > div > div .w-9 { width: calc(var(--u) * 20); height: calc(var(--u) * 20); border-radius: calc(var(--u) * 6); }
+            body .m-rules h3 { font-size: calc(var(--u) * 10.5); line-height: 1.2; }
+            body .m-rules > div > div > span { font-size: calc(var(--u) * 7.5); padding: 1px calc(var(--u) * 4); }
+            body .m-rules li > span:first-child { font-size: calc(var(--u) * 10.5); line-height: 1.3; }
+            body .m-rules li > span:last-child { font-size: calc(var(--u) * 8.5); padding: 2px calc(var(--u) * 5); }
+
+            body .m-pinned > article { padding: calc(var(--u) * 10); gap: calc(var(--u) * 10); }
+            body .m-pinned article span { font-size: calc(var(--u) * 8.5); }
+            body .m-pinned article .rounded-full.border { padding: 2px calc(var(--u) * 6); }
+            body .m-pinned h3 { font-size: calc(var(--u) * 12.5); }
+            body .m-pinned p { font-size: calc(var(--u) * 10.5); }
+
+            body .m-contact > div { padding: calc(var(--u) * 10); gap: calc(var(--u) * 10); }
+            body .m-contact > div > div { gap: calc(var(--u) * 7); }
+            body .m-contact h3 { font-size: calc(var(--u) * 12); }
+            body .m-contact p { font-size: calc(var(--u) * 10); }
+            body .m-contact a { padding: calc(var(--u) * 11) calc(var(--u) * 8); gap: 4px; font-size: calc(var(--u) * 10); }
+            body .m-contact a span { font-size: calc(var(--u) * 10); }
+
+            body .m-scam { padding: calc(var(--u) * 12); }
+            body .m-scam .m-scam-grid { gap: calc(var(--u) * 12); }
+            body .m-scam h2 { font-size: calc(var(--u) * 14); }
+            body .m-scam p, body .m-scam li { font-size: calc(var(--u) * 10); }
+            body .m-scam li { gap: 6px; }
+            body .m-scam .uppercase { font-size: calc(var(--u) * 8.5); padding: 3px calc(var(--u) * 7); gap: 4px; white-space: nowrap; }
+            body .m-scam .grid .grid > * { padding: calc(var(--u) * 7); border-radius: calc(var(--u) * 11); }
+            body .m-scam .grid .grid .flex { gap: calc(var(--u) * 5); }
+            body .m-scam .grid .grid .w-8 { width: calc(var(--u) * 20); height: calc(var(--u) * 20); flex-shrink: 0; }
+            body .m-scam .grid .grid span { font-size: calc(var(--u) * 9.5); line-height: 1.25; }
+            body .m-scam .grid .grid p, body .m-scam .grid .grid .block + span { font-size: calc(var(--u) * 8.5); }
+            body .m-scam .grid .grid span.rounded-full { font-size: calc(var(--u) * 7.5); padding: 2px calc(var(--u) * 4); }
+
+            /* Tightest spots: header, status cards, rule headings */
+            body header { padding-left: calc(var(--u) * 8); padding-right: calc(var(--u) * 8); }
+            body .m-nav > div { gap: calc(var(--u) * 3); }
+            body .m-nav > div > * { font-size: calc(var(--u) * 7.5); padding: calc(var(--u) * 6) calc(var(--u) * 5); white-space: nowrap; }
+            body .m-status > div { flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 6); }
+            body .m-rules > div > div { flex-direction: column; align-items: flex-start; min-height: calc(var(--u) * 58); }
+            body .m-world #world-link-display { font-size: calc(var(--u) * 8.5); }
+            body .m-world button { font-size: calc(var(--u) * 8.5); padding: calc(var(--u) * 9) calc(var(--u) * 6); }
+            body .m-foot { padding-left: calc(var(--u) * 12); padding-right: calc(var(--u) * 12); }
+            body .m-foot span { font-size: calc(var(--u) * 10); }
+            body .m-foot p { font-size: calc(var(--u) * 8); text-align: right; }
+        }
         /* Safe area padding for notched phones */
         header {
             padding-top: max(0.75rem, env(safe-area-inset-top));
@@ -301,7 +409,7 @@
 
     <!-- ==================== STICKY GLASS NAVBAR ==================== -->
     <header class="sticky top-0 z-40 w-full px-3 sm:px-6 pt-3">
-        <nav class="max-w-6xl mx-auto rounded-2xl glass-card px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2 sm:gap-4 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
+        <nav class="m-nav max-w-6xl mx-auto rounded-2xl glass-card px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2 sm:gap-4 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
             <!-- Brand -->
             <a href="#top" class="flex items-center gap-2.5 group shrink-0">
                 <div class="relative w-9 h-9 rounded-full p-[2px] overflow-hidden ring-spin">
@@ -314,7 +422,7 @@
                     <span class="font-extrabold text-sm sm:text-base tracking-tight text-white">
                         TEAM<span class="text-amber-400">WAR</span>
                     </span>
-                    <span class="hidden sm:inline font-mono text-[9px] text-sky-300/80 uppercase tracking-wider mt-0.5">Info Hub</span>
+                    <span class="m-hub inline font-mono text-[9px] text-sky-300/80 uppercase tracking-wider mt-0.5">Info Hub</span>
                 </div>
             </a>
 
@@ -322,7 +430,7 @@
             <div class="flex items-center gap-2 shrink-0">
                 <button id="replay-loader-btn" title="Putar ulang animasi loading" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-sky-400/40 text-sky-300 transition-all active:scale-95 flex items-center gap-1.5 text-xs font-medium">
                     <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                    <span class="hidden lg:inline">Replay</span>
+                    <span>Replay</span>
                 </button>
                 <button id="mode-toggle-btn" title="Masuk / Keluar Mode Admin" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/5 hover:bg-amber-500/15 border border-white/15 hover:border-amber-400/45 text-slate-200 hover:text-amber-300 transition-all active:scale-95 flex items-center gap-1.5 text-[11px] font-mono font-bold">
                     <i id="mode-toggle-icon" data-lucide="shield" class="w-3.5 h-3.5 text-amber-300"></i>
@@ -382,7 +490,7 @@
             </p>
 
             <!-- 3 Advantage Pills -->
-            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-8">
+            <div class="m-pills flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-8">
                 <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-xs font-semibold text-amber-200">
                     <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-400"></i>
                     Fast Info
@@ -398,7 +506,7 @@
             </div>
 
             <!-- 3 Glassmorphism Stat Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 w-full max-w-3xl mb-6">
+            <div class="m-stats grid grid-cols-3 gap-3.5 sm:gap-4 w-full max-w-3xl mb-6">
                 <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center hover:-translate-y-1">
                     <span class="text-2xl sm:text-3xl font-black text-amber-300 tracking-tight">10K+</span>
                     <span class="font-mono text-[11px] uppercase tracking-widest text-slate-400 mt-1">Member Aktif</span>
@@ -442,8 +550,8 @@
             </div>
 
             <!-- World Quick Access Rectangular Box -->
-            <div class="w-full glass-card rounded-2xl px-4 sm:px-6 py-4 mt-3.5 border border-sky-400/25 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_10px_30px_rgba(0,0,0,0.35)]">
-                <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 min-w-0 flex-1 w-full">
+            <div class="w-full glass-card rounded-2xl px-4 sm:px-6 py-4 mt-3.5 border border-sky-400/25 m-world flex flex-row items-center justify-between gap-4 shadow-[0_10px_30px_rgba(0,0,0,0.35)]">
+                <div class="flex flex-row items-center gap-4 sm:gap-6 min-w-0 flex-1">
                     <!-- Nama World -->
                     <div class="flex items-center gap-3 shrink-0">
                         <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center shrink-0">
@@ -455,25 +563,25 @@
                         </div>
                     </div>
 
-                    <div class="hidden sm:block h-10 w-px bg-white/10 shrink-0"></div>
+                    <div class="block h-10 w-px bg-white/10 shrink-0"></div>
 
                     <!-- Link World -->
                     <div class="min-w-0 flex-1 w-full text-left">
                         <span class="block font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-1">Link World</span>
                         <div id="world-link-display" class="w-full inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 border border-sky-400/25 font-mono text-xs sm:text-sm text-sky-300 font-semibold tracking-wider">
                             <i data-lucide="globe" class="w-4 h-4 shrink-0 text-sky-400"></i>
-                            <span id="world-link-text" class="break-all sm:truncate">musangdanagti</span>
+                            <span id="world-link-text" class="truncate">musangdanagti</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Tombol Salin & Edit World (Edit khusus Admin) -->
-                <div class="flex items-center gap-2.5 shrink-0 w-full md:w-auto">
+                <div class="flex items-center gap-2.5 m-world-btns shrink-0 w-auto">
                     <button type="button" id="edit-world-btn" class="admin-only items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 font-bold text-xs sm:text-sm transition-all active:scale-95">
                         <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                         <span>Ubah World</span>
                     </button>
-                    <button type="button" id="copy-world-btn" class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500/25 to-amber-500/25 hover:from-sky-500/35 hover:to-amber-500/35 border border-amber-400/45 text-white font-bold text-xs sm:text-sm transition-all active:scale-95 shadow-[0_0_18px_rgba(56,189,248,0.18)]">
+                    <button type="button" id="copy-world-btn" class="w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500/25 to-amber-500/25 hover:from-sky-500/35 hover:to-amber-500/35 border border-amber-400/45 text-white font-bold text-xs sm:text-sm transition-all active:scale-95 shadow-[0_0_18px_rgba(56,189,248,0.18)]">
                         <i id="copy-world-icon" data-lucide="copy" class="w-4 h-4 text-amber-300"></i>
                         <span id="copy-world-text">Salin Nama World</span>
                     </button>
@@ -499,7 +607,7 @@
 
         <!-- STATUS LAYANAN / WORLD REAL-TIME -->
         <section class="mb-12 sm:mb-14">
-            <div class="flex items-center justify-between gap-3 mb-5">
+            <div class="m-head flex items-center justify-between gap-3 mb-5">
                 <div class="flex items-center gap-2.5">
                     <div class="w-8 h-8 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center">
                         <i data-lucide="activity" class="w-4 h-4 text-sky-400"></i>
@@ -509,13 +617,13 @@
                         <p class="text-xs text-slate-400">Pantau ketersediaan room &amp; layanan resmi TEAMWAR</p>
                     </div>
                 </div>
-                <span class="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 px-3 py-1 rounded-full">
+                <span class="m-auto inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 px-3 py-1 rounded-full">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Diperbarui otomatis
                 </span>
             </div>
 
             <!-- Featured Visual Cards: BJ & CSN -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="m-feature grid grid-cols-2 gap-3.5">
                 <!-- Gambar Chandelier: BJ -->
                 <div class="glass-card rounded-2xl p-3.5 sm:p-4 border border-amber-400/35 flex flex-col gap-3 group hover:-translate-y-1">
                     <div class="relative h-40 sm:h-52 w-full overflow-hidden rounded-xl border border-amber-400/25 bg-[#0a0f24]">
@@ -555,7 +663,7 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mt-4">
+            <div class="m-status grid grid-cols-3 gap-3.5 mt-4">
                 <!-- Card 1: BJ -->
                 <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
@@ -618,7 +726,7 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
+            <div class="m-rules grid grid-cols-3 gap-4 items-stretch">
                 <!-- Rule Card 1: Beje 5% (BJ) -->
                 <div class="glass-card rounded-2xl p-5 border border-emerald-400/25 flex flex-col">
                     <div class="flex items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-white/10">
@@ -777,7 +885,7 @@
                     <p class="text-xs text-slate-400">Informasi paling penting yang wajib dibaca seluruh member</p>
                 </div>
             </div>
-            <div id="pinned-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            <div id="pinned-container" class="m-pinned grid grid-cols-2 gap-4"></div>
         </section>
 
         <!-- KONTAK RESMI -->
@@ -792,7 +900,7 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="m-contact grid grid-cols-2 gap-4">
                 <!-- Kontak 1: WhatsApp Admin -->
                 <div class="glass-card rounded-2xl p-5 border border-emerald-400/25 flex flex-col justify-between gap-4">
                     <div class="flex items-start gap-3">
@@ -833,9 +941,9 @@
         </section>
 
         <!-- ATURAN & ANTI-SCAM -->
-        <section class="glass-card rounded-3xl p-6 sm:p-8 border border-amber-400/20 mb-8 relative overflow-hidden">
+        <section class="m-scam glass-card rounded-3xl p-6 sm:p-8 border border-amber-400/20 mb-8 relative overflow-hidden">
             <div class="absolute -right-20 -top-20 w-64 h-64 rounded-full glow-gold opacity-40 pointer-events-none"></div>
-            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+            <div class="m-scam-grid relative z-10 grid grid-cols-2 gap-6 items-center">
                 <div>
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-400/30 text-[11px] font-mono font-bold text-rose-300 uppercase mb-3">
                         <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
@@ -864,7 +972,7 @@
                 </div>
 
                 <!-- Official Channels -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="grid grid-cols-2 gap-3">
                     <a href="https://wa.me/+6283145390900" target="_blank" rel="noopener noreferrer" class="block rounded-2xl bg-white/5 border border-white/10 p-4 hover:border-emerald-400/40 transition-colors">
                         <div class="flex items-center gap-2.5 mb-2">
                             <div class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center">
@@ -883,7 +991,7 @@
                         </div>
                         <p class="text-[11px] text-slate-400">Komunitas &amp; update sesi harian</p>
                     </a>
-                    <div class="rounded-2xl bg-white/5 border border-white/10 p-4 sm:col-span-2 hover:border-amber-400/40 transition-colors">
+                    <div class="rounded-2xl bg-white/5 border border-white/10 p-4 col-span-2 hover:border-amber-400/40 transition-colors">
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2.5">
                                 <div class="w-8 h-8 rounded-lg bg-amber-500/20 flex items-center justify-center">
@@ -904,7 +1012,7 @@
 
     <!-- ==================== FOOTER ==================== -->
     <footer class="relative z-10 border-t border-white/10 bg-[#050814]/80 backdrop-blur-md">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 m-foot flex flex-row items-center justify-between gap-3 text-left">
             <div class="flex items-center gap-2">
                 <span class="font-extrabold text-sm text-white">TEAM<span class="text-amber-400">WAR</span></span>
                 <span class="text-white/20">|</span>
@@ -936,7 +1044,7 @@
                     <label class="block text-xs font-semibold text-slate-300 mb-1.5">Judul Pengumuman</label>
                     <input type="text" id="ann-title" required placeholder="Contoh: Jadwal Sesi BJ Malam Ini" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 focus:border-amber-400/60 focus:outline-none text-sm text-white placeholder-slate-500">
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-semibold text-slate-300 mb-1.5">Kategori</label>
                         <select id="ann-category" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f172a] border border-white/10 focus:border-amber-400/60 focus:outline-none text-sm text-white">
